@@ -215,7 +215,10 @@ def covid_impact_analysis(df: pd.DataFrame):
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description='Unemployment analysis and ML pipeline')
-    p.add_argument('--csv', required=True, help='Path to unemployment CSV file')
+    # Make --csv optional and default to the bundled sample CSV in the same folder
+    default_sample = str((Path(__file__).parent / 'sample_unemployment.csv').resolve())
+    p.add_argument('--csv', required=False, default=default_sample,
+                   help=f'Path to unemployment CSV file (default: {default_sample})')
     p.add_argument('--save-model', help='Path to save trained model')
     p.add_argument('--out-dir', help='Output directory for plots and artifacts (only used if provided)', default=None)
     p.add_argument('--no-plots', action='store_true', help='Disable plotting')
